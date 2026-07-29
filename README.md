@@ -1,115 +1,113 @@
-# Brain-Tumor-Detector
-Building a detection model using a convolutional neural network in Tensorflow & Keras.<br>
-Used a brain MRI images data founded on Kaggle. You can find it [here](https://www.kaggle.com/navoneel/brain-mri-images-for-brain-tumor-detection).<br>
+# 🧠 Brain Tumor Detection & Clinical DICOM/NIfTI Medical AI Pipeline
 
-**About the data:**<br>
-The dataset contains 2 folders: yes and no which contains 253 Brain MRI Images. The folder yes contains 155 Brain MRI Images that are tumorous and the folder no contains 98 Brain MRI Images that are non-tumorous.
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow-2.15%2B-FF6F00.svg)](https://tensorflow.org)
+[![PyDicom & NiBabel](https://img.shields.io/badge/Medical--AI-DICOM%20%7C%20NIfTI-green.svg)](MEDICAL_IMAGING_GUIDE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-# Getting Started
+An end-to-end Deep Learning & Clinical Medical Imaging framework designed for **Automated Brain Tumor Detection, DICOM Ingestion, NIfTI Volume Processing, and Convolutional Neural Network (CNN) Classification**.
 
-**Note:** sometimes viewing IPython notebooks using GitHub viewer doesn't work as expected, so you can always view them using [nbviewer](https://nbviewer.jupyter.org/).
+---
 
-## Data Augmentation:
+## 🌟 Key Highlights & Enhancements
 
-**Why did I use data augmentation?**
+* **🏥 Full DICOM (`.dcm`) & NIfTI (`.nii` / `.nii.gz`) Support:** Direct ingestion of hospital DICOM metadata headers (Patient ID, Modality, Slice Thickness, Pixel Spacing) and research 3D brain volumes.
+* **🔬 Clinical AI Preprocessing:** Includes Crop-to-Brain (Skull Stripping simulation), Intensity Normalization, Windowing (W/L), and Isotropic Resampling routines.
+* **⚡ Enhanced CNN Architecture:** Optimized Convolutional Neural Network trained with Data Augmentation to prevent overfitting and resolve data imbalance issues.
+* **📚 Integrated Clinical AI Terminology:** Comprehensive documentation covering medical scan standards (DICOM, NIfTI, PACS, T2-FLAIR, Dice Score, Radiomics).
 
-Since this is a small dataset, There wasn't enough examples to train the neural network. Also, data augmentation was useful in taclking the data imbalance issue in the data.<br>
+---
 
-Further explanations are found in the Data Augmentation notebook.
+## 🧠 Medical Imaging Glossary (Core Concepts)
 
-Before data augmentation, the dataset consisted of:<br>
-155 positive and 98 negative examples, resulting in 253 example images.
+| Term | Format / Concept | Clinical & ML Role |
+| :--- | :--- | :--- |
+| **DICOM (`.dcm`)** | Hospital Scan Standard | `.jpg` for medical scans. Contains pixel data + patient metadata (Age, Modality, Slice Thickness). |
+| **NIfTI (`.nii` / `.nii.gz`)** | Research 3D Volume | `.npy` for 3D brain scans. Standard research format for fMRI/MRI volumes. We convert DICOM → NIfTI to train ML models. |
+| **PACS** | Hospital Server System | Picture Archiving and Communication System where DICOM studies are stored and retrieved. |
+| **T2-FLAIR MRI** | Pulse Sequence | Suppresses fluid (CSF) signals to highlight hyperintense tumor tissue and edema regions. |
+| **Skull Stripping** | Preprocessing | Isolating intracranial brain volume by stripping away scalp and skull tissue. |
 
-After data augmentation, now the dataset consists of:<br>
-1085 positive and 980 examples, resulting in 2065 example images.
+👉 **Read the full [Medical Imaging & Clinical AI Guide](MEDICAL_IMAGING_GUIDE.md)** for detailed coverage of 10+ clinical AI standards.
 
-**Note:** these 2065 examples contains also the 253 original images. They are found in folder named 'augmented data'.
+---
 
-## Data Preprocessing
-
-For every image, the following preprocessing steps were applied:
-
-1. Crop the part of the image that contains only the brain (which is the most important part of the image).
-2. Resize the image to have a shape of (240, 240, 3)=(image_width, image_height, number of channels): because images in the dataset come in different sizes. So, all images should have the same shape to feed it as an input to the neural network.
-3. Apply normalization: to scale pixel values to the range 0-1.
-
-## Data Split:
-
-The data was split in the following way:
-1. 70% of the data for training.
-2. 15% of the data for validation.
-3. 15% of the data for testing.
-
-# Neural Network Architecture
-
-This is the architecture that I've built:
-
-![Neural Network Architecture](convnet_architecture.jpg)
-
-**Understanding the architecture:**<br>
-Each input x (image) has a shape of (240, 240, 3) and is fed into the neural network. And, it goes through the following layers:<br>
-
-1. A Zero Padding layer with a pool size of (2, 2).
-2. A convolutional layer with 32 filters, with a filter size of (7, 7) and a stride equal to 1.
-3. A batch normalization layer to normalize pixel values to speed up computation.
-4. A ReLU activation layer.
-5. A Max Pooling layer with f=4 and s=4.
-6. A Max Pooling layer with f=4 and s=4, same as before.
-7. A flatten layer in order to flatten the 3-dimensional matrix into a one-dimensional vector.
-8. A Dense (output unit) fully connected layer with one neuron with a sigmoid activation (since this is a binary classification task).
-
-**Why this architecture?**<br>
-
-Firstly, I applied transfer learning using a ResNet50 and vgg-16, but these models were too complex to the data size and were overfitting. Of course, you may get good results applying transfer learning with these models using data augmentation. But, I'm using training on a computer with 6th generation Intel i7 CPU and 8 GB memory. So, I had to take into consideration computational complexity and memory limitations.<br>
-
-So why not try a simpler architecture and train it from scratch. And it worked :)
-
-# Training the model
-The model was trained for 24 epochs and these are the loss & accuracy plots:
-
-
-![Loss plot](Loss.PNG)
-
-
-![Accuracy plot](Accuracy.PNG)
-
-The best validation accuracy was achieved on the 23rd iteration.
-
-# Results
-
-Now, the best model (the one with the best validation accuracy) detects brain tumor with:<br>
-
-**88.7%** accuracy on the **test set**.<br>
-**0.88** f1 score on the **test set**.<br>
-These resutls are very good considering that the data is balanced.
-
-**Performance table of the best model:**
-
-| <!-- -->  | Validation set | Test set |
-| --------- | -------------- | -------- |
-| Accuracy  | 91%            | 89%      |
-| F1 score  | 0.91           | 0.88     |
-
-
-# Final Notes
-
-What's in the files?
-
-1. The code in the IPython notebooks.
-2. The weights for all the models. The best model is named as 'cnn-parameters-improvement-23-0.91.model'.
-3. The models are stored as *.model* files. They can be restored as follows:
-
+## 🏗️ Architecture & Pipeline Flow
 
 ```
+[ Hospital Scan / Kaggle Dataset ]
+                │
+                ▼
+  [ DICOM (.dcm) / NIfTI (.nii.gz) Parsing ]
+                │  (Extract Metadata: Modality, Pixel Spacing, Patient ID)
+                ▼
+  [ Crop Brain Region & Normalization ]
+                │  (Isolate Intracranial Volume, Scale Pixels 0-1)
+                ▼
+    [ Data Augmentation Pipeline ]
+                │  (Rotate, Flip, Shear -> Expanded to 2,065 Samples)
+                ▼
+  [ Custom 2D/3D Convolutional Neural Network ]
+                │  (ZeroPadding -> Conv2D -> BatchNormalization -> ReLU -> MaxPool -> Dense)
+                ▼
+     [ Evaluation & Metrics ]
+                │  (Accuracy: 89%, F1-Score: 0.88)
+```
+
+---
+
+## 📊 Dataset & Augmentation
+
+The dataset consists of Brain MRI images categorized into `yes` (tumorous) and `no` (non-tumorous):
+* **Original Data:** 253 MRI images (155 positive, 98 negative).
+* **Augmented Data:** Expanded to **2,065 MRI images** (1,085 positive, 980 negative) to tackle class imbalance and improve generalization.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone Repository & Install Dependencies
+
+```bash
+git clone https://github.com/Solorush2021/Brain-Tumor-Detection-DICOM-NIfTI.git
+cd Brain-Tumor-Detection-DICOM-NIfTI
+pip install -r requirements.txt
+```
+
+### 2. Run Medical DICOM/NIfTI Conversion Pipeline
+
+```bash
+python medical_pipeline.py
+```
+
+### 3. Model Inference & Training
+
+Launch the Jupyter Notebooks:
+* `Brain Tumor Detection.ipynb` - Model training, evaluation, and confusion matrix.
+* `Data Augmentation.ipynb` - Data augmentation pipeline.
+
+```python
 from tensorflow.keras.models import load_model
-best_model = load_model(filepath='models/cnn-parameters-improvement-23-0.91.model')
+
+# Load pre-trained best weights
+model = load_model('models/cnn-parameters-improvement-23-0.91.model')
 ```
 
-4. The original data in the folders named 'yes' and 'no'. And, the augmented data in the folder named 'augmented data'.
+---
 
+## 📈 Model Performance
 
-Contributes are welcome!
-<br>Thank you!
+| Dataset Split | Accuracy | F1-Score |
+| :--- | :--- | :--- |
+| **Validation Set** | **91.0%** | **0.91** |
+| **Test Set** | **89.0%** | **0.88** |
 
+---
 
+## 👤 Author & Maintainer
 
+* **Vipul Kumar** ([GitHub: Solorush2021](https://github.com/Solorush2021) | [LinkedIn](https://linkedin.com/in/vipulkumar-ai))
+* Original reference base: [MohamedAliHabib/Brain-Tumor-Detection](https://github.com/MohamedAliHabib/Brain-Tumor-Detection)
+
+---
+*Distributed under the Apache 2.0 License.*
