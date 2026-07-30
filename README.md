@@ -106,8 +106,7 @@ model = load_model('models/cnn-parameters-improvement-23-0.91.model')
 
 ## 👤 Author & Maintainer
 
-* **Vipul Kumar** ([GitHub: Solorush2021](https://github.com/Solorush2021) | [LinkedIn](https://linkedin.com/in/vipulkumar-ai))
-* Original reference base: [MohamedAliHabib/Brain-Tumor-Detection](https://github.com/MohamedAliHabib/Brain-Tumor-Detection)
+* **Vipul Kumar (Solorush2021)** ([GitHub](https://github.com/Solorush2021) | [LinkedIn](https://linkedin.com/in/vipulkumar-ai))
 
 ---
 *Distributed under the Apache 2.0 License.*

@@ -41,3 +41,9 @@ This repository includes a comprehensive clinical AI dataset ingest pipeline sup
          ▼
 [ 2D/3D CNN Ingestion ] ──► Binary Classification & Tumor Mask Segmentation
 ```
+
+---
+
+## 👤 Author & Maintainer
+
+* **Vipul Kumar (Solorush2021)** ([GitHub](https://github.com/Solorush2021) | [LinkedIn](https://linkedin.com/in/vipulkumar-ai))
