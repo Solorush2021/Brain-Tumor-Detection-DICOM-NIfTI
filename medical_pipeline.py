@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Vipul Kumar (Solorush2021)
+# Licensed under the Apache License, Version 2.0 (the "License");
+# author: Vipul Kumar (Solorush2021)
+
 import os
 import numpy as np
 import pydicom
