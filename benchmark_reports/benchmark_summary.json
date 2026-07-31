@@ -1,0 +1,52 @@
+{
+    "suite_name": "Brain MRI Clinical Evaluation Suite",
+    "author": "Vipul Kumar (Solorush2021)",
+    "timestamp": "2026-08-01 18:31:36 UTC",
+    "total_segmentation_cases": 5,
+    "total_classification_evaluations": 1,
+    "segmentation_summary": {
+        "dice": {
+            "mean": 0.7869,
+            "std": 0.261,
+            "min": 0.4653,
+            "max": 1.0,
+            "median": 1.0
+        },
+        "iou": {
+            "mean": 0.722,
+            "std": 0.3405,
+            "min": 0.3032,
+            "max": 1.0
+        },
+        "sensitivity": {
+            "mean": 1.0,
+            "std": 0.0
+        },
+        "specificity": {
+            "mean": 0.9799,
+            "std": 0.0247
+        }
+    },
+    "classification_summary": {
+        "accuracy": 0.9,
+        "sensitivity": 0.9,
+        "specificity": 0.9,
+        "precision": 0.9,
+        "f1_score": 0.9,
+        "auc_roc": 0.99,
+        "tp": 9,
+        "fp": 1,
+        "tn": 9,
+        "fn": 1,
+        "confusion_matrix": [
+            [
+                9,
+                1
+            ],
+            [
+                1,
+                9
+            ]
+        ]
+    }
+}
